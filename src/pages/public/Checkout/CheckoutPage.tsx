@@ -65,15 +65,16 @@ const CheckoutPage = () => {
 
   const totalPrice = useMemo(
     () =>
-      cartItems?.reduce(
-        (prev, current) =>
-          (prev += Number(current?.variant?.price) * current?.quantity),
-        0
-      ),
+      cartItems?.reduce((prev, current) => {
+        const itemPrice = current?.variant?.price || current?.price;
+        return (prev += Number(itemPrice) * current?.quantity);
+      }, 0),
     [cartItems]
   );
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
     const localShippingInfo = localStorage.getItem(SHIPPING_INFO_STORAGE_KEY);
     if (!localShippingInfo) return;
 

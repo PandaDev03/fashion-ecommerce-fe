@@ -66,10 +66,11 @@ const OrderPage = () => {
   ];
 
   useEffect(() => {
+    window.scroll({ top: 0, behavior: 'smooth' });
+
     if (!orderNumber) return;
 
     getOrderByNumber(orderNumber);
-    window.scroll({ top: 0, behavior: 'smooth' });
   }, [orderNumber]);
 
   return (

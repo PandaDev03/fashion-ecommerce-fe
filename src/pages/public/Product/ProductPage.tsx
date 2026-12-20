@@ -43,7 +43,7 @@ const ProductPage = () => {
 
   const flagRef = useRef(false);
   const isFirstRender = useRef(true);
-  const skeletonTimeoutRef = useRef<NodeJS.Timeout>(null);
+  const skeletonTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { is2Xl, isXl, isSm } = useBreakpoint();
 

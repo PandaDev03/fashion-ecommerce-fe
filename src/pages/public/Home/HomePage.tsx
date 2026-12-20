@@ -532,6 +532,11 @@ const HomePage = () => {
   });
 
   useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+
     getTopProduct({ limit: 6 });
     getFeaturedProduct({ limit: 4 });
     getNewArrivalProducts({ status: 'active', page: 1, pageSize: 12 });
@@ -657,8 +662,8 @@ const HomePage = () => {
                   index === 0
                     ? `${spanClasses?.cols[2]} ${spanClasses?.rows[2]}`
                     : index === featuredProducts?.length - 2
-                    ? `${spanClasses?.cols[1]} ${spanClasses?.rows[2]}`
-                    : ''
+                      ? `${spanClasses?.cols[1]} ${spanClasses?.rows[2]}`
+                      : ''
                 )}
                 onClick={() => handleSelectedProduct(product)}
               >
