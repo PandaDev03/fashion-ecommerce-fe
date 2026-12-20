@@ -74,6 +74,8 @@ const CheckoutPage = () => {
   );
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
     const localShippingInfo = localStorage.getItem(SHIPPING_INFO_STORAGE_KEY);
     if (!localShippingInfo) return;
 
